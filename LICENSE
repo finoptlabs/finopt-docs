@@ -1,0 +1,25 @@
+Finopt Proprietary License
+
+Copyright (c) 2026 Finopt Development Team. All rights reserved.
+
+Finopt is proprietary software. Your right to install and use it is granted
+only by a valid license file issued by the Finopt Development Team and by
+the End User License Agreement (EULA.md). Without a valid license you may
+install the package and import it, but solving is disabled.
+
+You may not:
+
+1. copy, distribute, sublicense, rent, lease, or sell the software or any
+   license file;
+2. modify, patch, reverse engineer, or replace the solver binaries
+   (mc_loop.dll, mc_loop.so, leebai.dll, leebai.so) or bypass the license
+   check;
+3. remove or alter any copyright, license, or proprietary notice;
+4. use the software to provide a competing solver or hosted service.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE
+MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHORS ARE NOT LIABLE FOR ANY
+INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING FROM ITS USE.
+
+Third-party components are listed in THIRD_PARTY_NOTICES.md and remain
+under their own licenses.
