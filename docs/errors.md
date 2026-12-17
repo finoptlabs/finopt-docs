@@ -5,7 +5,7 @@ C core and raised in Python as `finopt.license.LicenseError`.
 
 | Code | Meaning | What to do |
 |---|---|---|
-| FNL-1001 | No license found on this machine | Run `finopt-license machine-code` and email it to the contact address |
+| FNL-1001 | No license found on this machine | Follow the single-machine or floating request/install steps in `quickstart.md` |
 | FNL-1002 | Signature invalid or file modified | Download the license again; do not edit it |
 | FNL-1003 | License expired | Renew or request a new Beta license |
 | FNL-1004 | License not valid yet | Check the system clock |

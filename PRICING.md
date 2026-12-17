@@ -26,7 +26,7 @@ automatically.
   counted separately.
 - Includes 32 cloud-borrow concurrency units. Additional units are
   **$299 per unit per year**.
-- Cloud borrow is not enabled in 1.0.0b1; it becomes available in 1.1.0.
+- Cloud borrow is not enabled in 1.0.0b2; it becomes available in 1.1.0.
 
 ### Floating
 

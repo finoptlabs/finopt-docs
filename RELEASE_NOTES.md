@@ -1,3 +1,14 @@
+## 1.0.0b2 - 2026-12-17
+
+- Hardened production binaries and packaging (narrow exports, stripped
+  binaries, signed integrity manifest).
+- `finopt-license install` now validates and reloads the license automatically.
+- Added one-line Python helpers for floating license server/client setup
+  (`finopt.floating_request`, `finopt.setup_floating_server`,
+  `finopt.setup_floating_client`; default port 19527).
+- Updated `FNL-1001` with English step-by-step single-machine and floating
+  request instructions.
+
 # Release notes
 
 ## 1.0.0b1 - 2026-12-06

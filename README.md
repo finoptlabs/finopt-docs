@@ -8,7 +8,7 @@ This repository contains **documentation only**. The solver source code is
 proprietary and is not published here. Install the package from PyPI:
 
 ```bash
-pip install --pre finopt==1.0.0b1
+pip install --pre finopt==1.0.0b2
 ```
 
 ## First solve
@@ -26,22 +26,58 @@ print(problem.value, x.value)
 ## License
 
 Installation and `import finopt` work without a license. Solving requires
-one. Without a license, `solve` raises an English `FNL-1001` error with the
-contact address and trial policy.
+one. Without a license, `solve` raises `FNL-1001` with the steps below.
+
+### Option 1: Single-machine license (Server / Trial / Beta)
 
 ```bash
 finopt-license machine-code
 ```
 
-Email the printed machine code, your operating system, and a short
-description of your use case to `finoptlabs@outlook.com`. Beta licenses are
-valid for 90 days and limited to 30 seed users.
+Email the printed machine code, your OS, and a short use-case description to
+`finoptlabs@outlook.com`. Manual review; we usually respond within 1-2
+business days. Install the returned `finopt.lic` with:
 
 ```bash
-finopt-license install /path/to/finopt.lic
-finopt-license status
-finopt-license diagnose
+finopt-license install <user_path/finopt.lic>
 ```
+
+The install command copies the file to `~/.finopt/license.lic` and reloads
+it automatically. `finopt-license status` shows the loaded status.
+
+### Option 2: Floating license (LAN `finopt-licd`)
+
+```bash
+pip install "finopt[licd]"
+```
+
+1. On the license server host, create the request (writes `server.key` and
+   `server-request.json` under `~/.finopt/licd` by default):
+
+```bash
+python -c "import finopt; print(finopt.floating_request())"
+```
+
+2. Email only `server-request.json` to `finoptlabs@outlook.com` (never send
+   `server.key`). Manual review; usually 1-2 business days.
+3. After receiving `server.lic`, start the server with one command (port
+   optional, default 19527):
+
+```bash
+python -c "import finopt; print(finopt.setup_floating_server('<user_path/server.lic>', port=19527))"
+```
+
+4. Send `server.lic` and `enrollment.token` (from the returned
+   `enrollment_token_file`) to clients over a secure channel, then set up each
+   client with one command:
+
+```bash
+python -c "import finopt; print(finopt.setup_floating_client('<user_path/server.lic>', '<user_path/enrollment.token>', host='<licd-host>', port=19527))"
+```
+
+Both helpers accept `port` (default `19527` / `finopt.LICD_DEFAULT_PORT`) and
+optional `data_dir` / `config_dir`. After client setup, later Python processes
+load the floating configuration automatically.
 
 ## Documentation
 
@@ -54,14 +90,14 @@ finopt-license diagnose
 | [Floating licenses](docs/floating-licd.md) | `finopt-licd` deployment |
 | [Performance](docs/performance.md) | Benchmark methodology and results |
 | [Use cases](docs/cases.md) | Portfolio, backtest, and risk examples |
-| [Migration](docs/migration.md) | Upgrade from 0.2.x to 1.0.0b1 |
+| [Migration](docs/migration.md) | Upgrade from 0.2.x to 1.0.0b2 |
 | [Release notes](RELEASE_NOTES.md) | Version history |
 
 ## Beta limits
 
 - Server: 8 concurrent solver processes per machine.
 - Floating: 4 tokens per license server.
-- Cloud borrow is disabled in 1.0.0b1.
+- Cloud borrow is disabled in 1.0.0b2.
 
 ## Legal
 

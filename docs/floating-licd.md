@@ -13,58 +13,48 @@ pip install "finopt[licd]"
 ## 1. Create the server request (on the license server host)
 
 ```bash
-finopt-licd init /var/lib/finopt-licd
+python -c "import finopt; print(finopt.floating_request())"
 ```
 
-This writes:
+This creates `~/.finopt/licd` by default (pass `data_dir=...` to override,
+`port=...` to store a non-default port, default `19527`) and writes:
 
 - `server.key` - Ed25519 private key, mode 0600. Never send it anywhere.
 - `server-request.json` - machine code, public key, server id.
+- `server.json` - host/port/server paths used by the daemon.
 
-Email only `server-request.json` to `finoptlabs@outlook.com`.
+Email only `server-request.json` to `finoptlabs@outlook.com`. Manual review;
+usually 1-2 business days.
 
-## 2. Install server.lic and create an enrollment token
+## 2. Install server.lic and start the server (one command)
 
-```bash
-cp server.lic /var/lib/finopt-licd/server.lic
-finopt-licd enrollment --data-dir /var/lib/finopt-licd
-```
-
-The enrollment token file has mode 0600. Distribute the token to clients
-over a secure channel.
-
-## 3. Start the daemon
+After receiving `server.lic`, run:
 
 ```bash
-finopt-licd serve --data-dir /var/lib/finopt-licd --host 0.0.0.0 --port 19527
+python -c "import finopt; print(finopt.setup_floating_server('<user_path/server.lic>', port=19527))"
 ```
 
-Only one instance can run per data directory. Check it:
+This copies `server.lic` into the data directory, creates
+`enrollment.token` (mode 0600), validates the certificate/private key pair,
+and starts the daemon in the background. It returns the daemon pid,
+`enrollment_token_file`, log path, and health JSON (`tokens_free`,
+`tokens_total`). `port` is optional and defaults to 19527; `host` defaults to
+`0.0.0.0`; pass `background=False` to run in the foreground.
+
+## 3. Configure clients (one command each)
+
+Send `server.lic` and `enrollment.token` to clients over a secure channel,
+then run on each client:
 
 ```bash
-finopt-licd status --server http://127.0.0.1:19527
+python -c "import finopt; print(finopt.setup_floating_client('<user_path/server.lic>', '<user_path/enrollment.token>', host='<licd-host>', port=19527))"
 ```
 
-## 4. Configure clients
-
-```python
-import finopt
-finopt.configure(
-    license_server="http://licd.internal:19527",
-    enrollment_token_file="/etc/finopt/enrollment.token",
-)
-```
-
-Or place `client.json` next to the token:
-
-```json
-{
-  "format": "finopt-client/1",
-  "license_server": "http://licd.internal:19527",
-  "server_lic": "/etc/finopt/server.lic",
-  "enrollment_token_file": "/etc/finopt/enrollment.token"
-}
-```
+This copies both files into `~/.finopt/`, writes `~/.finopt/client.json`,
+acquires a lease to verify the connection, and prints the status. Later
+Python processes on that machine load the floating configuration
+automatically. `port` is optional and defaults to 19527; you can also pass
+`server="http://host:port"` directly.
 
 ## Lease lifecycle
 
@@ -77,8 +67,11 @@ Or place `client.json` next to the token:
 ## Reload after renewal
 
 ```bash
-cp new-server.lic /var/lib/finopt-licd/server.lic
-finopt-licd reload --enrollment-token-file /var/lib/finopt-licd/enrollment.token
+cp new-server.lic ~/.finopt/licd/server.lic
+finopt-licd reload --server http://127.0.0.1:19527 --enrollment-token-file ~/.finopt/licd/enrollment.token
 ```
 
-The new certificate is verified before it replaces the old one.
+The new certificate is verified before it replaces the old one. The
+`finopt-licd` CLI remains available for server operations (`status`,
+`reload`, `inspect-request`) and the legacy data directory is still
+supported with `--data-dir`.
