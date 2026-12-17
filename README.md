@@ -35,7 +35,7 @@ finopt-license machine-code
 ```
 
 Email the printed machine code, your OS, and a short use-case description to
-`finoptlabs@outlook.com`. Manual review; we usually respond within 1-2
+`license@finoptlabs.com`. Manual review; we usually respond within 1-2
 business days. Install the returned `finopt.lic` with:
 
 ```bash
@@ -58,7 +58,7 @@ pip install "finopt[licd]"
 python -c "import finopt; print(finopt.floating_request())"
 ```
 
-2. Email only `server-request.json` to `finoptlabs@outlook.com` (never send
+2. Email only `server-request.json` to `license@finoptlabs.com` (never send
    `server.key`). Manual review; usually 1-2 business days.
 3. After receiving `server.lic`, start the server with one command (port
    optional, default 19527):
@@ -108,4 +108,4 @@ load the floating configuration automatically.
 
 ## Contact
 
-`finoptlabs@outlook.com`
+`license@finoptlabs.com`

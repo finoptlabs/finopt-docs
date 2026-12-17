@@ -67,4 +67,4 @@ PROFITS, LOST DATA, OR TRADING LOSSES.
 
 ## 9. Contact
 
-`finoptlabs@outlook.com`
+`license@finoptlabs.com`

@@ -63,4 +63,4 @@ If a script breaks after upgrading, run:
 finopt-license diagnose
 ```
 
-and send the output with the error code to `finoptlabs@outlook.com`.
+and send the output with the error code to `license@finoptlabs.com`.

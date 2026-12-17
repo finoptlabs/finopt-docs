@@ -13,7 +13,7 @@ For paid licenses:
 - Refunds are issued through the original payment channel.
 - A refunded license is revoked; you must delete the license file.
 
-To request a refund, email `finoptlabs@outlook.com` with the order reference
+To request a refund, email `license@finoptlabs.com` with the order reference
 and the reason.
 
 Nothing in this policy limits rights you may have under applicable

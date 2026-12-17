@@ -86,4 +86,4 @@ problem.solve(solver="FINOPT")
 
 If you want your use case listed here, email a short description and the
 problem shape (variables, constraints, cone types) to
-`finoptlabs@outlook.com`. Do not send proprietary data.
+`license@finoptlabs.com`. Do not send proprietary data.

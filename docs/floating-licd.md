@@ -23,7 +23,7 @@ This creates `~/.finopt/licd` by default (pass `data_dir=...` to override,
 - `server-request.json` - machine code, public key, server id.
 - `server.json` - host/port/server paths used by the daemon.
 
-Email only `server-request.json` to `finoptlabs@outlook.com`. Manual review;
+Email only `server-request.json` to `license@finoptlabs.com`. Manual review;
 usually 1-2 business days.
 
 ## 2. Install server.lic and start the server (one command)

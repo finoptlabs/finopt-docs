@@ -82,4 +82,4 @@ license has not been activated; after activation, case by case.
 - Prices may change for new orders; existing paid terms are honored until
   expiry.
 - Custom terms, on-premise deployment, and enterprise contracts:
-  `finoptlabs@outlook.com`.
+  `license@finoptlabs.com`.

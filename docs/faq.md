@@ -8,7 +8,7 @@ is gated; without a license it raises `FNL-1001` with the contact address.
 
 **How do I get a license?**
 Run `finopt-license machine-code`, then email the code, your OS, and a short
-use-case description to `finoptlabs@outlook.com`. Beta licenses are valid for
+use-case description to `license@finoptlabs.com`. Beta licenses are valid for
 90 days and limited to 30 seed users.
 
 **Does Finopt phone home?**

@@ -26,7 +26,7 @@ finopt-license machine-code
 ```
 
 Email the printed code, your OS, and a short use-case description to
-`finoptlabs@outlook.com`. Manual review; usually 1-2 business days. Beta
+`license@finoptlabs.com`. Manual review; usually 1-2 business days. Beta
 licenses are valid for 90 days and limited to 30 seed users.
 
 ### Option B: floating license (LAN `finopt-licd`)
@@ -37,7 +37,7 @@ python -c "import finopt; print(finopt.floating_request())"
 ```
 
 Email `server-request.json` (never `server.key`) to
-`finoptlabs@outlook.com`. Manual review; usually 1-2 business days. See
+`license@finoptlabs.com`. Manual review; usually 1-2 business days. See
 [Floating licenses](floating-licd.md) for the one-command server and client
 setup.
 

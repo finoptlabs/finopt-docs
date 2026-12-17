@@ -36,4 +36,4 @@ revocation records may be retained where required for compliance.
 
 ## Contact
 
-`finoptlabs@outlook.com`
+`license@finoptlabs.com`
