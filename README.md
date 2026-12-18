@@ -27,6 +27,8 @@ print(problem.value, x.value)
 
 Installation and `import finopt` work without a license. Solving requires
 one. Without a license, `solve` raises `FNL-1001` with the steps below.
+See [GET_LICENSE.md](GET_LICENSE.md) for the full unlicensed error message
+and license setup steps.
 
 ### Option 1: Single-machine license (Server / Trial / Beta)
 
@@ -84,6 +86,7 @@ load the floating configuration automatically.
 | Document | Content |
 |---|---|
 | [Pricing](PRICING.md) | Plans, payment, renewal, refunds |
+| [Get a license](GET_LICENSE.md) | Unlicensed `FNL-1001` error and setup steps |
 | [Quickstart](docs/quickstart.md) | Install, request a license, first solve |
 | [FAQ](docs/faq.md) | Licensing, Server vs Floating, platform, billing |
 | [Error codes](docs/errors.md) | All `FNL-` codes and remedies |
