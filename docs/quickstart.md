@@ -3,7 +3,7 @@
 ## 1. Install
 
 ```bash
-pip install --pre finopt==1.0.0b2
+pip install --pre finopt==1.0.0b3
 ```
 
 Python 3.8+ on Windows x64 or Linux x86_64 (glibc >= 2.27).
@@ -81,7 +81,7 @@ print(problem.value, x.value)
 
 - Beta Server: 8 concurrent solver processes per machine (`FNL-1025`).
 - Beta Floating: 4 tokens per license server (`FNL-1016` when exhausted).
-- Cloud borrow is disabled in 1.0.0b2.
+- Cloud borrow is disabled in 1.0.0b3.
 
 ## 7. Troubleshooting
 

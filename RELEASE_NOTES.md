@@ -1,3 +1,11 @@
+## 1.0.0b3 - 2026-12-18
+
+- Official contact email is now `license@finoptlabs.com`.
+- The unlicensed-solve `FNL-1001` message now includes the documentation
+  repository URL `https://github.com/finoptlabs/finopt-docs` and a
+  FinoptLabs commitment statement for stable, high-speed financial problem
+  solving.
+
 ## 1.0.0b2 - 2026-12-17
 
 - Hardened production binaries and packaging (narrow exports, stripped

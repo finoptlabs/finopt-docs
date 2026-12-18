@@ -51,7 +51,7 @@ Python 3.8 and newer. The wheel declares `Requires-Python >=3.8`.
 
 **Which operating systems are supported?**
 Windows x64 and Linux x86_64 with glibc 2.27 or newer. macOS and aarch64 are
-not supported in 1.0.0b2.
+not supported in 1.0.0b3.
 
 **Does Finopt require a compiler or CUDA?**
 No. The wheel ships prebuilt binaries and runs on the CPU.

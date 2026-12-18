@@ -8,7 +8,7 @@ This repository contains **documentation only**. The solver source code is
 proprietary and is not published here. Install the package from PyPI:
 
 ```bash
-pip install --pre finopt==1.0.0b2
+pip install --pre finopt==1.0.0b3
 ```
 
 ## First solve
@@ -90,14 +90,14 @@ load the floating configuration automatically.
 | [Floating licenses](docs/floating-licd.md) | `finopt-licd` deployment |
 | [Performance](docs/performance.md) | Benchmark methodology and results |
 | [Use cases](docs/cases.md) | Portfolio, backtest, and risk examples |
-| [Migration](docs/migration.md) | Upgrade from 0.2.x to 1.0.0b2 |
+| [Migration](docs/migration.md) | Upgrade from 0.2.x to 1.0.0b3 |
 | [Release notes](RELEASE_NOTES.md) | Version history |
 
 ## Beta limits
 
 - Server: 8 concurrent solver processes per machine.
 - Floating: 4 tokens per license server.
-- Cloud borrow is disabled in 1.0.0b2.
+- Cloud borrow is disabled in 1.0.0b3.
 
 ## Legal
 

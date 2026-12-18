@@ -1,15 +1,15 @@
-# Migrating from 0.2.x to 1.0.0b2
+# Migrating from 0.2.x to 1.0.0b3
 
-`1.0.0b2` is a breaking release: the solver now requires a license to solve.
+`1.0.0b3` is a breaking release: the solver now requires a license to solve.
 The CVXPY API is unchanged.
 
 ## 1. Upgrade the package
 
 ```bash
-pip install --pre --upgrade finopt==1.0.0b2
+pip install --pre --upgrade finopt==1.0.0b3
 ```
 
-`--pre` is required because 1.0.0b2 is a pre-release.
+`--pre` is required because 1.0.0b3 is a pre-release.
 
 ## 2. Keep your code
 
@@ -38,14 +38,14 @@ Without a license, `solve` raises `FNL-1001` instead of solving.
 
 - Python 3.8 or newer.
 - Windows x64 or Linux x86_64 (glibc 2.27+).
-- macOS and aarch64 are not supported in 1.0.0b2.
+- macOS and aarch64 are not supported in 1.0.0b3.
 
 ## 5. Behaviour changes
 
-| Area | 0.2.x | 1.0.0b2 |
+| Area | 0.2.x | 1.0.0b3 |
 |---|---|---|
 | Solve without license | Works | `FNL-1001` |
-| Version string | `0.2.3` | `1.0.0b2` |
+| Version string | `0.2.3` | `1.0.0b3` |
 | Python fallback | Could fall back on failure | Disabled |
 | Beta Server processes | Unlimited | 8 per machine |
 | Runtime integrity | None | Signed manifest, `FNL-1002` / `FNL-1009` |
