@@ -8,7 +8,7 @@ This repository contains **documentation only**. The solver source code is
 proprietary and is not published here. Install the package from PyPI:
 
 ```bash
-pip install --pre finopt==1.0.0b3
+pip install --pre finopt==1.0.0b4
 ```
 
 ## First solve
@@ -70,16 +70,24 @@ python -c "import finopt; print(finopt.setup_floating_server('<user_path/server.
 ```
 
 4. Send `server.lic` and `enrollment.token` (from the returned
-   `enrollment_token_file`) to clients over a secure channel, then set up each
-   client with one command:
+   `enrollment_token_file`) to clients over a secure channel (or mount them
+   from a Kubernetes Secret / private image), then set up each client with
+   one command:
 
 ```bash
-python -c "import finopt; print(finopt.setup_floating_client('<user_path/server.lic>', '<user_path/enrollment.token>', host='<licd-host>', port=19527))"
+python -c "import finopt; print(finopt.setup_floating_client('<user_path/server.lic>', '<user_path/enrollment.token>'))"
 ```
 
-Both helpers accept `port` (default `19527` / `finopt.LICD_DEFAULT_PORT`) and
-optional `data_dir` / `config_dir`. After client setup, later Python processes
-load the floating configuration automatically.
+With no `host`/`server`, `client.json` keeps `"license_server": "auto"` and
+the client finds `finopt-licd` via loopback, Kubernetes Service DNS
+(`finopt-licd`), or signed UDP discovery (UDP 19528). Discovered IPs are
+never written to `client.json`. Explicit `host`/`server` and old 1.0.0b3
+`client.json` files remain supported. New clients require signed `/v1/ping`
+and reject old licd without `/v1/ping`; upgrade licd first.
+
+For long-running services/Pods call `finopt.license.acquire()` (alias
+`preload()`) at startup and `finopt.license.release()` to stop; renewal is
+automatic every 600 s and is deferred while a solve is running.
 
 ## Documentation
 
@@ -90,17 +98,20 @@ load the floating configuration automatically.
 | [Quickstart](docs/quickstart.md) | Install, request a license, first solve |
 | [FAQ](docs/faq.md) | Licensing, Server vs Floating, platform, billing |
 | [Error codes](docs/errors.md) | All `FNL-` codes and remedies |
-| [Floating licenses](docs/floating-licd.md) | `finopt-licd` deployment |
+| [Floating licenses](docs/floating-licd.md) | `finopt-licd` deployment, zero-IP discovery, K8s, security |
+| [Linux hardening](docs/licd-hardening.md) | Dedicated user, 0700/0600 dirs, systemd, key protection |
+| [Deployment modes](docs/deployment-modes.md) | Server, Floating LAN, and Floating Kubernetes Pods step by step |
 | [Performance](docs/performance.md) | Benchmark methodology and results |
 | [Use cases](docs/cases.md) | Portfolio, backtest, and risk examples |
-| [Migration](docs/migration.md) | Upgrade from 0.2.x to 1.0.0b3 |
+| [Migration](docs/migration.md) | Upgrade from 0.2.x / 1.0.0b3 to 1.0.0b4 |
 | [Release notes](RELEASE_NOTES.md) | Version history |
 
 ## Beta limits
 
-- Server: 8 concurrent solver processes per machine.
-- Floating: 4 tokens per license server.
-- Cloud borrow is disabled in 1.0.0b3.
+- Server: 64 concurrent solver processes per machine.
+- Floating: 32 tokens per license server.
+- Borrow/cloud leases are not enabled in 1.0.0b4 (future roadmap, no
+  scheduled release).
 
 ## Legal
 

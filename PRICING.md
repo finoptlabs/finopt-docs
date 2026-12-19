@@ -7,7 +7,7 @@ The Beta program is free; paid plans start after the Beta.
 
 | Plan | Price | Limits |
 |---|---|---|
-| Beta (seed users) | Free, 90 days | Server 8 processes / Floating 4 tokens, 30 seed users |
+| Beta (seed users) | Free, 90 days | Server 64 processes / Floating 32 tokens, 30 seed users |
 | Trial | Free, 15 days | One machine, one process |
 
 Beta and Trial licenses are issued manually by email and are not renewed
@@ -18,23 +18,23 @@ automatically.
 | Plan | Price (USD / year) | Bound to |
 |---|---:|---|
 | Server | $1,999 per machine | One server machine |
-| Floating | $299 per concurrent process | Customer license server |
+| Floating | $199 per concurrent process | Customer license server |
 
 ### Server
 
 - Licensed per machine; local solver processes on that machine are not
   counted separately.
-- Includes 32 cloud-borrow concurrency units. Additional units are
-  **$299 per unit per year**.
-- Cloud borrow is not enabled in 1.0.0b3; it becomes available in 1.1.0.
+- Future roadmap (not enabled in 1.0.0b4): up to 32 cloud-borrow
+  concurrency units; additional units are listed at **$199 per unit per year**
+  for forward planning only. Cloud borrow currently has no scheduled release.
 
 ### Floating
 
 - Licensed per concurrent solver process (token).
 - One running process consumes one token for the duration of its lease.
-- A Floating license may lend at most one cloud borrow, and that borrow
-  occupies one token.
-- Tokens are sold individually; Beta licenses are issued with 4.
+- Future roadmap (not enabled in 1.0.0b4): a Floating license may lend at
+  most one cloud borrow, occupying one token; no scheduled release yet.
+- Tokens are sold individually; Beta licenses are issued with 32.
 
 ## What counts as a process
 

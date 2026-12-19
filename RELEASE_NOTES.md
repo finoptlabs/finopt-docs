@@ -1,3 +1,47 @@
+## 1.0.0b4 - 2026-12-19
+
+- Floating zero-IP auto-discovery: `license_server: "auto"` resolves licd via
+  explicit address, loopback `127.0.0.1:19527`, Kubernetes Service DNS
+  (`finopt-licd` / `finopt-licd.<ns>.svc.cluster.local`), and signed UDP
+  discovery on UDP 19528 (broadcast/subnet broadcast/multicast). Discovered
+  IPs stay in process memory and are never persisted to `client.json`.
+- Signed `POST /v1/ping` server authentication is mandatory before sending
+  `enrollment.token`; `/v1/health` now reports `api_version`,
+  `capabilities`, and `discovery_port`. No unsigned `/v1/health` fallback
+  and no `legacy_allow_unsigned` switch: old licd without `/v1/ping` yields
+  an explicit upgrade error. Upgrade licd before clients; old 1.0.0b3
+  clients with explicit IP continue to work with the new licd.
+- Floating C-core loads `server.lic` on clients without the anchor-host
+  fingerprint check (anchor validation remains fail-closed in licd);
+  Windows/Linux clients no longer fail remote floating licenses with
+  `FNL-1005`.
+- Lease renewal cycle changed to 600 s; renewal due during active solves is
+  deferred and executed immediately after the last solve ends. C-core lease
+  expiry is enforced only at solve admission (`mc_create`); active solves
+  are not interrupted by lease expiry. Long solves crossing the 900 s TTL
+  reconnect/re-acquire in the background without breaking the finished solve.
+- New public APIs `finopt.license.acquire()` (alias `preload()`) and
+  `finopt.license.release()`; three lease triggers (`acquire`, `preload`,
+  first lazy `solve`) share one idempotent thread-safe lease/renewer per
+  process. `release()` during active solves defers token cleanup until solves
+  finish.
+- `finopt.discover_license_server()`, `finopt-license discover`, enriched
+  `diagnose`, and structured JSON-line licd audit logs (startup/ping/acquire/
+  renew/release/reload/http errors, no token/key plaintext).
+- Linux deployment hardening: dedicated `finopt-licd` user, `/etc/finopt/licd`
+  0700 + `server.key` 0600 + `/var/lib/finopt-licd` state directory 0700,
+  fail-closed permission self-check, systemd unit template, `key detect` and
+  optional `systemd-cred`/TPM2/PKCS#11 key backends (file and systemd-cred
+  implemented; TPM2/PKCS#11 optional future backends), and release-gate
+  secret/key file scanning.
+- Beta limits updated: Server 64 concurrent processes per machine; Floating
+  32 tokens per license server. Floating list price updated to $199 per
+  concurrent process/year. Borrow/cloud leases are not enabled in 1.0.0b4
+  and remain on the future roadmap with no scheduled release.
+- New documentation: `docs/floating-licd.md` (zero-IP paths, Kubernetes,
+  support matrix, threat model, rotation, diagnostics) and
+  `docs/licd-hardening.md` + `docs/finopt-licd.service`.
+
 ## 1.0.0b3 - 2026-12-18
 
 - Official contact email is now `license@finoptlabs.com`.

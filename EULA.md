@@ -1,6 +1,6 @@
 # Finopt End User License Agreement
 
-Version 1.0, 2026-12-06
+Version 1.1, 2026-12-19
 
 This agreement is between you (the licensee) and the Finopt Development
 Team (the licensor). By installing or using Finopt you accept these terms.
@@ -12,8 +12,8 @@ to install and use Finopt for internal evaluation or production use, for
 the term, machine binding, process limit, and token count stated in your
 license file.
 
-A Beta license is limited to 90 days, 30 seed users, Server 8 concurrent
-processes per machine, Floating 4 tokens per license server, and zero cloud
+A Beta license is limited to 90 days, 30 seed users, Server 64 concurrent
+processes per machine, Floating 32 tokens per license server, and zero cloud
 borrows. A Trial license is limited to 15 days and one machine.
 
 ## 2. Restrictions
@@ -28,7 +28,14 @@ hosted solving service.
 
 License files are signed offline. You may not edit them; any modification
 makes them invalid. You are responsible for keeping your own `server.key`
-(for Floating licenses) confidential and for the tokens you issue.
+(for Floating licenses) confidential and for the tokens you issue. You may
+not copy `server.key` to client machines, Pod images, shared volumes, or
+third parties; you may not modify, replace, or configure `finopt-licd` to
+bypass or disable `max_concurrent` enforcement; and you may not share
+`enrollment.token` outside your licensed organization. Any lease, discovery
+reply, or server certificate produced outside the issued token/max_concurrent
+boundary is unauthorized. The licensor may immediately suspend or terminate
+the license for a breach of this section.
 
 ## 4. Audit
 

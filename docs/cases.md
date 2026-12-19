@@ -79,7 +79,7 @@ problem.solve(solver="FINOPT")
   interior-point loop.
 - For repeated solves with the same structure, reuse the CVXPY problem and
   only update parameters.
-- Beta Server allows 8 concurrent solver processes per machine; batch jobs
+- Beta Server allows 64 concurrent solver processes per machine; batch jobs
   should queue rather than spawn one process per backtest window.
 
 ## Sharing your case

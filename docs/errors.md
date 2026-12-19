@@ -15,7 +15,7 @@ C core and raised in Python as `finopt.license.LicenseError`.
 | FNL-1010 | License file unreadable | Check the path and permissions |
 | FNL-1011 | Malformed license (JSON/TLV) | Download it again |
 | FNL-1012 | Payload version too new | Upgrade finopt |
-| FNL-1013 | Cannot reach finopt-licd | Check LAN address, firewall, service status |
+| FNL-1013 | Cannot reach/authenticate finopt-licd (DNS/TCP/UDP timeout, `server_id` mismatch, `/v1/ping` signature failure, old licd lacking `/v1/ping`) | Use the tried-candidate list and `finopt-license discover`; check TCP 19527/UDP 19528, firewall, Service name/FQDN/namespace; upgrade finopt-licd if it is older than 1.0.0b4 |
 | FNL-1014 | Lease invalid or not owned by this process | Restart the solve |
 | FNL-1015 | Lease expired | Restart the solve |
 | FNL-1016 | All floating tokens in use | Wait or add tokens |
@@ -24,13 +24,16 @@ C core and raised in Python as `finopt.license.LicenseError`.
 | FNL-1019 | Enrollment token invalid | Request a new enrollment token |
 | FNL-1020 | server.lic expired | Renew the floating license |
 | FNL-1021 | License violates key policy | Contact the issuer |
-| FNL-1025 | More than 8 Beta Server processes | Wait for another process to exit |
+| FNL-1025 | More than 64 Beta Server processes | Wait for another process to exit |
 
 ## Diagnostics
 
 ```bash
 finopt-license diagnose
+finopt-license discover
 finopt-licd status --server http://127.0.0.1:19527
 ```
 
-`diagnose` never prints private keys or enrollment tokens.
+`diagnose` and `discover` never print private keys or enrollment tokens.
+`discover` shows the candidate chain, per-candidate connectivity/verification,
+resolved `server_id`/port, and failure stage without acquiring a token.
